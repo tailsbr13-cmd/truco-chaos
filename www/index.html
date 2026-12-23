@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0614">
+<title>TRUCO CHAOS</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="fx-speed" class="speedlines hidden"></div>
+<div id="fx-flash"></div>
+<div id="fx-black"></div>
+
+<!-- carregamento -->
+<section id="scr-load" class="screen active">
+  <div class="logo small"><span class="l1">TRUCO</span><span class="l2">CHAOS</span></div>
+  <div class="loadbar"><i id="load-bar"></i></div>
+  <p id="load-txt">Carregando…</p>
+</section>
+
+<!-- tela inicial -->
+<section id="scr-title" class="screen">
+  <div class="title-wrap">
+    <div class="logo"><span class="l1">TRUCO</span><span class="l2">CHAOS</span></div>
+    <div class="subtitle">O DUELO PAULISTA</div>
+    <div id="press" class="press">TOQUE PARA COMEÇAR</div>
+    <nav id="main-menu" class="menu hidden">
+      <button data-go="select" class="mbtn">JOGAR</button>
+      <button data-go="options" class="mbtn">OPÇÕES</button>
+      <button data-go="extras" class="mbtn">EXTRAS</button>
+    </nav>
+  </div>
+  <div class="copy">Fan game · Fase 1</div>
+</section>
+
+<!-- seleção de personagens -->
+<section id="scr-select" class="screen">
+  <div class="sel-top"><button class="back" data-go="title">‹ VOLTAR</button><h2 id="sel-title">ESCOLHA SEU DUELISTA</h2><div id="sel-diff" class="pill"></div></div>
+  <div class="sel-main">
+    <div class="sel-side left" id="sel-p1">
+      <img class="sel-full" alt=""><div class="sel-name"></div>
+    </div>
+    <div class="sel-center">
+      <div class="grid" id="sel-grid"></div>
+      <div class="sel-info" id="sel-info"></div>
+      <div class="sel-actions">
+        <button id="sel-random" class="sbtn">ALEATÓRIO</button>
+        <button id="sel-ok" class="sbtn hot">CONFIRMAR</button>
+      </div>
+    </div>
+    <div class="sel-side right" id="sel-p2">
+      <img class="sel-full" alt=""><div class="sel-name"></div>
+    </div>
+  </div>
+</section>
+
+<!-- VS -->
+<section id="scr-vs" class="screen">
+  <div class="vs-half l"><img id="vs-l" alt=""><div id="vs-ln" class="vs-name"></div></div>
+  <div class="vs-half r"><img id="vs-r" alt=""><div id="vs-rn" class="vs-name"></div></div>
+  <div class="vs-mark">VS</div>
+</section>
+
+<!-- partida -->
+<section id="scr-match" class="screen">
+  <div class="hud-top">
+    <div class="hud-p me"><img id="hud-me-img" alt=""><div><div class="hud-n" id="hud-me-n"></div><div class="hud-s"><b id="hud-me-s">0</b><span class="vz" id="vz-me"></span></div></div></div>
+    <div class="hud-mid">
+      <div class="hud-val">VALENDO <b id="hud-val">1</b></div>
+      <div class="hud-vira" id="hud-vira"></div>
+    </div>
+    <div class="hud-p op"><div><div class="hud-n" id="hud-op-n"></div><div class="hud-s"><span class="vz" id="vz-op"></span><b id="hud-op-s">0</b></div></div><img id="hud-op-img" alt=""></div>
+    <button id="btn-pause" class="icon-btn" aria-label="Pausar">❚❚</button>
+  </div>
+  <div id="bubble" class="bubble hidden"></div>
+  <div id="peek" class="peek hidden"></div>
+  <div id="caption" class="caption"></div>
+  <div id="toast" class="toast"></div>
+  <div class="hand-zone">
+    <div id="charges" class="charges"></div>
+    <div id="hand-art" class="hand-art"></div>
+    <div id="hand" class="hand"></div>
+    <div id="card-actions" class="card-actions hidden">
+      <div id="ca-info" class="ca-info"></div>
+      <button id="ca-play" class="abtn">JOGAR</button>
+      <button id="ca-effect" class="abtn chaos">JOGAR + EFEITO</button>
+    </div>
+  </div>
+  <button id="btn-truco" class="truco-btn" disabled>TRUCO!</button>
+  <div id="turn-ind" class="turn-ind"></div>
+  <button id="btn-skip" class="skip-btn hidden">PULAR ›</button>
+</section>
+
+<!-- resultado -->
+<section id="scr-result" class="screen">
+  <div class="res-box">
+    <div id="res-title" class="res-title">VITÓRIA!</div>
+    <img id="res-img" alt="">
+    <div id="res-score" class="res-score"></div>
+    <div id="res-ach" class="res-ach"></div>
+    <div class="res-actions"><button class="sbtn hot" id="res-again">REVANCHE</button><button class="sbtn" data-go="select">PERSONAGENS</button><button class="sbtn" data-go="title">MENU</button></div>
+  </div>
+</section>
+
+<!-- opções -->
+<section id="scr-options" class="screen panel-screen">
+  <div class="panel">
+    <div class="panel-top"><button class="back" data-go="title">‹ VOLTAR</button><h2>OPÇÕES</h2></div>
+    <div class="opts" id="opts"></div>
+  </div>
+</section>
+
+<!-- extras -->
+<section id="scr-extras" class="screen panel-screen">
+  <div class="panel wide">
+    <div class="panel-top"><button class="back" data-go="title">‹ VOLTAR</button><h2>EXTRAS</h2></div>
+    <div class="tabs" id="ex-tabs"></div>
+    <div class="ex-body" id="ex-body"></div>
+  </div>
+</section>
+
+<!-- diálogos -->
+<div id="modal" class="modal hidden"><div class="modal-box"><div id="modal-t" class="modal-t"></div><div id="modal-b" class="modal-b"></div><div id="modal-a" class="modal-a"></div></div></div>
+<div id="ach-toast" class="ach-toast"></div>
+<div id="rotate" class="rotate"><div>Gire o celular para jogar na horizontal ↻</div></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

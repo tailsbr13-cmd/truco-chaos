@@ -1,0 +1,7 @@
+{
+  "appId": "com.tailsbr13.trucochaos",
+  "appName": "TRUCO CHAOS",
+  "webDir": "www",
+  "backgroundColor": "#0b0614",
+  "android": { "backgroundColor": "#0b0614" }
+}
